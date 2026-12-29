@@ -1,18 +1,6 @@
 series: Jujutsu Kaisen
 doc: Chapter titles and volume mapping extracted from the source page.
 chapters:
-- number: 0-1
-  title: The Cursed Child
-  volume: 0
-- number: 0-2
-  title: Blacker and Blacker
-  volume: 0
-- number: 0-3
-  title: Punishment for the Weak
-  volume: 0
-- number: 0-4
-  title: Bright Darkness
-  volume: 0
 - number: 1
   title: Ryomen Sukuna
   volume: 1

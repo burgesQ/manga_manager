@@ -1,7 +1,7 @@
 {
   "serie": "Fullmetal Alchemist",
   "pattern": "mangafire",
-  "batch_file": "~/repo/manga_manager/metadatas/vols_fma.csv",
+  "batch_file": "~/repo/perso/manga_manager/metadatas/vols_fma.csv",
   "covers": {
     "1": "~/Shelf/EN/FmA/covers/FMA_1.webp",
     "2": "~/Shelf/EN/FmA/covers/FMA_2.webp",
@@ -30,5 +30,6 @@
     "25": "~/Shelf/EN/FmA/covers/FMA_25.webp",
     "26": "~/Shelf/EN/FmA/covers/FMA_26.webp",
     "27": "~/Shelf/EN/FmA/covers/FMA_27.webp"
-  }
+  },
+  "kind": "manga"
 }

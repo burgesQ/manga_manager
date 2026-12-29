@@ -1,9 +1,8 @@
 {
   "serie": "Jujutsu Kaisen",
   "pattern": "mangafox",
-  "batch_file": "~/repo/manga_manager/metadatas/vols_jjk.csv",
+  "batch_file": "~/repo/perso/manga_manager/metadatas/vols_jjk.csv",
   "covers": {
-    "0": "~/Shelf/EN/JJK/covers/Volume_0.webp",
     "1": "~/Shelf/EN/JJK/covers/Volume_1.webp",
     "2": "~/Shelf/EN/JJK/covers/Volume_2.webp",
     "3": "~/Shelf/EN/JJK/covers/Volume_3.webp",

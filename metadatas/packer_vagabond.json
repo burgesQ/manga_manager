@@ -1,7 +1,7 @@
 {
   "serie": "Vagabond",
   "pattern": "weebcentral",
-  "batch_file": "~/repo/manga_manager/metadatas/vols_vagabond.csv",
+  "batch_file": "~/repo/perso/manga_manager/metadatas/vols_vagabond.csv",
   "covers": {
     "1": "~/Shelf/EN/Vagabond/covers/Vagabond_-_Volume_1.webp",
     "2": "~/Shelf/EN/Vagabond/covers/Vagabond_-_Volume_2.webp",

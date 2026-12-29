@@ -1,0 +1,138 @@
+series: The Way of the Househusband
+author: Kousuke Oono
+genre:
+  - Manga
+  - Seinen
+  - Comedy
+  - Slice of Life
+publisher:
+  japanese: Shinchosha
+  english: VIZ Media LLC
+source_url: https://en.wikipedia.org/wiki/The_Way_of_the_Househusband
+
+doc: Used to inject metadata within volumes and chapters. Volumes have no titles.
+
+chapters_file: ./chapters_twoth.yaml
+volumes:
+- number: 1
+  japanese:
+    release_date: '2018-08-08'
+    isbn: 978-4107721044
+  english:
+    release_date: '2019-09-17'
+    isbn: 978-1974709403
+- number: 2
+  japanese:
+    release_date: '2018-12-07'
+    isbn: 978-4107721372
+  english:
+    release_date: '2020-01-21'
+    isbn: 978-1974710447
+- number: 3
+  japanese:
+    release_date: '2019-06-08'
+    isbn: 978-4107721914
+  english:
+    release_date: '2020-05-19'
+    isbn: 978-1974713462
+- number: 4
+  japanese:
+    release_date: '2019-12-09'
+    isbn: 978-4107722386
+  english:
+    release_date: '2020-09-15'
+    isbn: 978-1974717675
+- number: 5
+  japanese:
+    release_date: '2020-06-09'
+    isbn: 978-4107722911
+  english:
+    release_date: '2021-05-18'
+    isbn: 978-1974721771
+- number: 6
+  japanese:
+    release_date: '2020-11-09'
+    isbn: 978-4107723383
+  english:
+    release_date: '2021-09-21'
+    isbn: 978-1974724611
+- number: 7
+  japanese:
+    release_date: '2021-03-09'
+    isbn: 978-4107723680
+  english:
+    release_date: '2022-01-18'
+    isbn: 978-1974727285
+- number: 8
+  japanese:
+    release_date: '2021-09-09'
+    isbn: 978-4107724199
+  english:
+    release_date: '2022-08-16'
+    isbn: 978-1974732234
+- number: 9
+  japanese:
+    release_date: '2022-03-09'
+    isbn: 978-4107724823
+  english:
+    release_date: '2023-02-21'
+    isbn: 978-1974736157
+- number: 10
+  japanese:
+    release_date: '2022-07-07'
+    isbn: 978-4107725165
+  english:
+    release_date: '2023-08-22'
+    isbn: 978-1974738762
+- number: 11
+  japanese:
+    release_date: '2023-01-07'
+    isbn: 978-4107725622
+  english:
+    release_date: '2024-02-20'
+    isbn: 978-1974743100
+- number: 12
+  japanese:
+    release_date: '2023-07-07'
+    isbn: 978-4107726193
+  english:
+    release_date: '2024-08-20'
+    isbn: 978-1974746385
+- number: 13
+  japanese:
+    release_date: '2023-12-08'
+    isbn: 978-4107726728
+  english:
+    release_date: '2025-03-18'
+    isbn: 978-1974751990
+- number: 14
+  japanese:
+    release_date: '2024-05-09'
+    isbn: 978-4107727145
+  english:
+    release_date: '2025-08-19'
+    isbn: 978-1974755349
+- number: 15
+  japanese:
+    release_date: '2025-01-08'
+    isbn: 978-4107727886
+  english:
+    release_date: '2026-01-20'
+    isbn: 978-1974761302
+- number: 16
+  japanese:
+    release_date: '2025-10-09'
+    isbn: 978-4107728784
+  english:
+    release_date: '2026-11-17'
+    isbn: 978-1974766482
+- number: 17
+  japanese:
+    release_date: '2026-06-09'
+    isbn: 978-4107729507
+  # english: not released yet
+# - number: 18
+#   japanese:
+#     release_date: '2027-03-09'
+#     isbn: 978-4107730312
+#   # english: not announced

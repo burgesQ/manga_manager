@@ -1,13 +1,16 @@
 series: Zetman
 author: Masakazu Katsura
 genre:
-- Seinen
-- Action
-- Science Fiction
-- Superhero
+  - Seinen
+  - Action
+  - Science Fiction
+  - Superhero
 publisher:
   japanese: Shueisha
+
 doc: Used to inject metadata within volumes and chapters.
+
+chapters_file: ./chapters_zetman.yaml
 volumes:
 - number: 1
   title: null

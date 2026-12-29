@@ -1,7 +1,7 @@
 {
   "serie": "Jujutsu Kaisen Modulo",
   "pattern": "mangafox",
-  "batch_file": "~/repo/manga_manager/metadatas/vols_jjkm.csv",
+  "batch_file": "~/repo/perso/manga_manager/metadatas/vols_jjkm.csv",
   "covers": {
     "1": "~/Shelf/EN/JJKM/covers/Modulo_Volume_1.webp",
     "2": "~/Shelf/EN/JJKM/covers/Modulo_Volume_2.webp",

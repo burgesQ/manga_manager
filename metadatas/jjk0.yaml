@@ -1,0 +1,23 @@
+series: Jujutsu Kaisen 0
+author: Gege Akutami
+genre:
+  - Shonen
+  - Action
+  - Dark Fantasy
+  - Supernatural
+publisher:
+  japanese: Shueisha
+  english: Viz Media
+
+doc: Used to inject metadata within volumes and chapters.
+
+chapters_file: ./chapters_jjk0.yaml
+volumes:
+- number: 0
+  title: Blinding Darkness
+  japanese:
+    release_date: '2018-12-04'
+    isbn: 978-4088816722
+  english:
+    release_date: '2021-01-05'
+    isbn: 978-1974720149

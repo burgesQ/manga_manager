@@ -1,0 +1,26 @@
+{
+  "serie": "The Way of the Househusband",
+  "pattern": "mangafox",
+  "batch_file": "~/repo/perso/manga_manager/metadatas/vols_twoth.csv",
+  "covers": {
+    "1": "~/Shelf/EN/TWotH/covers/Volume_1.webp",
+    "2": "~/Shelf/EN/TWotH/covers/Volume_2.webp",
+    "3": "~/Shelf/EN/TWotH/covers/Volume_3.webp",
+    "4": "~/Shelf/EN/TWotH/covers/Volume_4.webp",
+    "5": "~/Shelf/EN/TWotH/covers/Volume_5.webp",
+    "6": "~/Shelf/EN/TWotH/covers/Volume_6.webp",
+    "7": "~/Shelf/EN/TWotH/covers/Volume_7.webp",
+    "8": "~/Shelf/EN/TWotH/covers/Volume_8.webp",
+    "9": "~/Shelf/EN/TWotH/covers/Volume_9.webp",
+    "10": "~/Shelf/EN/TWotH/covers/Volume_10.webp",
+    "11": "~/Shelf/EN/TWotH/covers/Volume_11.webp",
+    "12": "~/Shelf/EN/TWotH/covers/Volume_12.webp",
+    "13": "~/Shelf/EN/TWotH/covers/Volume_13.webp",
+    "14": "~/Shelf/EN/TWotH/covers/Volume_14.webp",
+    "15": "~/Shelf/EN/TWotH/covers/Volume_15.webp",
+    "16": "~/Shelf/EN/TWotH/covers/Volume_16.webp",
+    "17": "~/Shelf/EN/TWotH/covers/Volume_17.webp",
+    "18": "~/Shelf/EN/TWotH/covers/Volume_18.webp"
+  },
+  "kind": "manga"
+}

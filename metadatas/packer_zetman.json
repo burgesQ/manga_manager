@@ -1,13 +1,13 @@
 {
-  "serie": "Jujutsu Kaisen",
+  "serie": "Zetman",
   "pattern": "mangafox",
-  "batch_file": "~/repo/manga_manager/metadatas/vols_zetman.csv",
+  "batch_file": "~/repo/perso/manga_manager/metadatas/vols_zetman.csv",
   "covers": {
-    "1": "~/Shelf/EN/Zetman/covers/Volume_1.webp",
+    "1": "~/Shelf/EN/Zetman/covers/Volume_1.jpg",
     "2": "~/Shelf/EN/Zetman/covers/Volume_2.webp",
     "3": "~/Shelf/EN/Zetman/covers/Volume_3.webp",
     "4": "~/Shelf/EN/Zetman/covers/Volume_4.webp",
-    "5": "~/Shelf/EN/Zetman/covers/Volume_5.webp",
+    "5": "~/Shelf/EN/Zetman/covers/Volume_5.jpg",
     "6": "~/Shelf/EN/Zetman/covers/Volume_6.webp",
     "7": "~/Shelf/EN/Zetman/covers/Volume_7.webp",
     "8": "~/Shelf/EN/Zetman/covers/Volume_8.webp",
@@ -21,7 +21,8 @@
     "16": "~/Shelf/EN/Zetman/covers/Volume_16.webp",
     "17": "~/Shelf/EN/Zetman/covers/Volume_17.webp",
     "18": "~/Shelf/EN/Zetman/covers/Volume_18.webp",
-    "19": "~/Shelf/EN/Zetman/covers/Volume_19.webp",
-    "20": "~/Shelf/EN/Zetman/covers/Volume_20.webp"
-  }
+    "19": "~/Shelf/EN/Zetman/covers/Volume_19.jpg",
+    "20": "~/Shelf/EN/Zetman/covers/Volume_20.jpg"
+  },
+  "kind": "manga"
 }
