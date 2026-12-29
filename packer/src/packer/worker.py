@@ -9,7 +9,12 @@ import zipfile
 from pathlib import Path
 from typing import List, Optional
 
-from .core import extract_chapter_number, format_chapter_dir, format_volume_dir
+from .core import (
+    extract_chapter_number,
+    format_chapter_dir,
+    format_chapter_list,
+    format_volume_dir,
+)
 from .exit_codes import DUPLICATE_CHAPTER, MISSING_CHAPTER, PROCESSING_ERROR, SUCCESS
 from .types_ import ChapterToFilesMapping, ProcessResult, ProcessVolumeResult, Task
 
@@ -183,6 +188,11 @@ def _run_tasks(tasks: List[Task], cfg) -> Optional[List[str]]:
     return moved_files
 
 
+def _has_archive(ch_entry: Optional[dict[str, list]]) -> bool:
+    """True if a chapter mapping entry holds at least one main or extra archive."""
+    return bool(ch_entry and (ch_entry.get("mains") or ch_entry.get("extras")))
+
+
 def process_volume(
     volume: int, chapter_range: List[int], available_files: List[str], cfg
 ) -> ProcessVolumeResult:
@@ -199,11 +209,21 @@ def process_volume(
             else:
                 entry["extras"].append((extra, pth))
 
+    missing = [c for c in chapter_range if not _has_archive(mapping.get(c))]
+    if missing:
+        if cfg.skip_missing:
+            logger.warning(
+                f"skipping volume {volume}: "
+                f"missing chapter(s) {format_chapter_list(missing)}"
+            )
+        else:
+            logger.error(
+                f"volume {volume}: missing chapter(s) {format_chapter_list(missing)}"
+            )
+        return ProcessVolumeResult(MISSING_CHAPTER, available_files)
+
     for c in chapter_range:
-        ch_entry: Optional[dict[str, list]] = mapping.get(c)
-        if not ch_entry or (not ch_entry.get("mains") and not ch_entry.get("extras")):
-            logger.error(f"missing chapter {c}")
-            return ProcessVolumeResult(MISSING_CHAPTER, available_files)
+        ch_entry = mapping[c]
         if len(ch_entry.get("mains", [])) > 1:
             mains = [p for (_, p) in ch_entry["mains"]]
             logger.error(f"multiple archives match chapter {c}: {mains}")

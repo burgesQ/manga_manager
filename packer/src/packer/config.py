@@ -24,6 +24,7 @@ class Config:
     dry_run: bool = False
     verbose: bool = False
     force: bool = False
+    skip_missing: bool = False
     chapter_pat: Optional[re.Pattern] = None
     extra_pat: Optional[re.Pattern] = None
     covers: Optional[List[CoverMapping]] = None

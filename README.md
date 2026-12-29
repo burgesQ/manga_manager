@@ -461,6 +461,7 @@ Place a `cover.webp` in the volume directory before running `convertor`. It will
 --batch-file PATH        batch file path
 --nb-worker N            parallel workers (default: 1)
 --force                  overwrite existing chapter directories
+--skip-missing           skip volumes with missing chapters (e.g. already packed) instead of failing
 --dry-run                simulate without touching the filesystem
 --verbose / --loglevel   control log output
 ```

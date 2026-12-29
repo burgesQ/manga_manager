@@ -19,7 +19,7 @@ from .core import (
     find_cbz_files,
     parse_range,
 )
-from .exit_codes import CLI_ERROR, SUCCESS
+from .exit_codes import CLI_ERROR, MISSING_CHAPTER, SUCCESS
 from .types_ import CoverMapping
 from .worker import process_volume
 
@@ -280,6 +280,12 @@ def _build_parser() -> argparse.ArgumentParser:
         "--force", action="store_true", help="overwrite chapter dirs if exist"
     )
     p.add_argument(
+        "--skip-missing",
+        action="store_true",
+        help="skip (with a warning) any volume whose chapters are not all present "
+        "instead of aborting, e.g. volumes already packed by a previous run",
+    )
+    p.add_argument(
         "--pattern",
         choices=["default", "mangafox", "mangafire", "animeSama", "weebcentral"],
         default="default",
@@ -473,17 +479,28 @@ def _run_batch(batch_specs: list[tuple[int, list[int]]], cfg: Config) -> int:
     )
 
     available_files = cbz_files.copy()
+    skipped: list[int] = []
     for vol_num, ranges in batch_specs:
         cfg.volume = vol_num
         cfg.chapter_range = ranges
         rc, available_files = process_volume(vol_num, ranges, available_files, cfg)
-        if rc != 0:
+        if rc == MISSING_CHAPTER and cfg.skip_missing:
+            skipped.append(vol_num)
+            total_chapters -= len(ranges)
+            continue
+        if rc != SUCCESS:
             return rc
 
     elapsed = time.monotonic() - start_time
+    done_volumes = total_volumes - len(skipped)
     logger.info(
-        f"✅ Done — {total_chapters} chapters in {total_volumes} volume(s) ({elapsed:.1f}s)"
+        f"✅ Done — {total_chapters} chapters in {done_volumes} volume(s) ({elapsed:.1f}s)"
     )
+    if skipped:
+        logger.warning(
+            f"{len(skipped)} volume(s) skipped (missing chapters): "
+            + ", ".join(f"v{v:02d}" for v in skipped)
+        )
     return SUCCESS
 
 
@@ -507,6 +524,7 @@ def main(argv=None) -> int:
             dry_run=args.dry_run,
             verbose=args.verbose,
             force=args.force,
+            skip_missing=args.skip_missing,
             chapter_pat=chapter_pat,
             extra_pat=extra_pat,
             covers=covers,

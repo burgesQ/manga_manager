@@ -59,6 +59,7 @@ Key behaviours:
 - Batch mode: `--batch "v01:1..3-v02:4..6"` or `--batch-file path` or auto-discovered `.batch` file
 - Per-path config: `packer.json` in `--path` dir, or an explicit `--config PATH` (defaults to `<--path>/packer.json`; explicit-but-missing is a hard error). CLI args always override. Resolved in `_apply_path_config` via `load_config_file(cfg_path, required=bool(args.config))`
 - `kind: "manga" | "comic"` is an accepted (validated) `packer.json` key but not a packer argument: packer behaves the same; the GUI reads it to pick the convertor preset
+- `--skip-missing`: a volume whose chapters are not all present (e.g. already packed by a previous run) is skipped with a warning instead of returning `3`; the batch continues and exits `0`. Partial volumes are skipped whole, never built half-way
 - Exit codes: `0` success, `2` CLI error, `3` missing chapter, `4` duplicate, `6` processing error
 
 ### editor

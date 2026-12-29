@@ -230,6 +230,30 @@ def has_comicinfo(cbz_path: str) -> bool:
         return False
 
 
+def format_chapter_list(chapters: list[int]) -> str:
+    """Return a compact range string for a list of chapter numbers.
+
+    Consecutive runs are collapsed using the same ``a..b`` syntax as
+    ``--chapter-range``.
+
+    Example:
+    >>> format_chapter_list([1, 2, 3, 5, 7, 8])
+    '1..3,5,7..8'
+    >>> format_chapter_list([4])
+    '4'
+    """
+    parts: list[str] = []
+    nums = sorted(set(chapters))
+    i = 0
+    while i < len(nums):
+        j = i
+        while j + 1 < len(nums) and nums[j + 1] == nums[j] + 1:
+            j += 1
+        parts.append(str(nums[i]) if i == j else f"{nums[i]}..{nums[j]}")
+        i = j + 1
+    return ",".join(parts)
+
+
 def format_volume_dir(dest: str, serie: str, volume: int) -> str:
     """Return the canonical volume directory path.
 
