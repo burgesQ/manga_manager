@@ -128,6 +128,55 @@ async def test_review_shows_generated_commands(
     assert gui_store.load_project(project.slug).steps["editor"] is False
 
 
+async def test_review_run_only_one_step(
+    gui_user: User, gui_store: Store, tmp_path: Path, write_yaml
+) -> None:
+    meta = write_yaml(tmp_path / "saga.yaml", {"series": "Saga", "volumes": []})
+    project = _saved(gui_store, tmp_path, editor=EditorOptions(metadata=meta))
+    await gui_user.open(f"/project/{project.slug}")
+    await gui_user.should_see(marker="command-packer")
+
+    gui_user.find(marker="step-only-convertor").click()
+    await gui_user.should_see(marker="command-convertor")
+    await gui_user.should_not_see(marker="command-packer")
+    await gui_user.should_not_see(marker="command-editor")
+    assert _element(gui_user, "step-convertor").value is True
+    assert _element(gui_user, "step-packer").value is False
+
+    gui_user.find(marker="step-only-editor").click()
+    await gui_user.should_see(marker="command-editor")
+    await gui_user.should_not_see(marker="command-convertor")
+
+    gui_user.find(marker="step-all").click()
+    await gui_user.should_see(marker="command-packer")
+    await gui_user.should_see(marker="command-convertor")
+    await gui_user.should_see(marker="command-editor")
+
+
+async def test_review_run_options_skip_missing_and_editor_force(
+    gui_user: User, gui_store: Store, tmp_path: Path, write_yaml
+) -> None:
+    meta = write_yaml(tmp_path / "saga.yaml", {"series": "Saga", "volumes": []})
+    project = _saved(gui_store, tmp_path, editor=EditorOptions(metadata=meta))
+    await gui_user.open(f"/project/{project.slug}")
+    await gui_user.should_see(marker="command-packer")
+    assert "--skip-missing" not in _element(gui_user, "command-packer").content
+    assert "--force" not in _element(gui_user, "command-editor").content
+
+    gui_user.find(marker="review-packer-skip-missing").click()
+    gui_user.find(marker="review-editor-force").click()
+    await gui_user.should_see(marker="command-packer")
+    assert "--skip-missing" in _element(gui_user, "command-packer").content
+    assert "--force" in _element(gui_user, "command-editor").content
+    # The editor step's own Force checkbox shows the same value.
+    assert _element(gui_user, "metadata-force").value is True
+
+    gui_user.find(marker="save-project").click()
+    saved = gui_store.load_project(project.slug)
+    assert saved.packer.skip_missing is True
+    assert saved.editor.force is True
+
+
 async def test_dry_run_packer_saves_run(
     gui_user: User, gui_store: Store, tmp_path: Path, make_library
 ) -> None:

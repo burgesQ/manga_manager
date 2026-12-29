@@ -468,6 +468,17 @@ class ProjectPage:
                     value=opts.force,
                     on_change=lambda e: setattr(opts, "force", bool(e.value)),
                 ).mark("packer-force").tooltip(field_help("packer.force"))
+                self.packer_skip_missing_box = (
+                    ui.checkbox(
+                        "Skip missing",
+                        value=opts.skip_missing,
+                        on_change=lambda e: setattr(
+                            opts, "skip_missing", bool(e.value)
+                        ),
+                    )
+                    .mark("packer-skip-missing")
+                    .tooltip(field_help("packer.skip_missing"))
+                )
             with ui.row().classes("w-full gap-4 items-start"):
                 self.chapter_regex_input = (
                     ui.input(
@@ -763,11 +774,15 @@ class ProjectPage:
                 ).classes("w-40").mark("metadata-locale").tooltip(
                     field_help("editor.locale")
                 )
-                ui.checkbox(
-                    "Force (overwrite existing metadata)",
-                    value=opts.force,
-                    on_change=lambda e: setattr(opts, "force", bool(e.value)),
-                ).mark("metadata-force").tooltip(field_help("editor.force"))
+                self.editor_force_box = (
+                    ui.checkbox(
+                        "Force (overwrite existing metadata)",
+                        value=opts.force,
+                        on_change=lambda e: setattr(opts, "force", bool(e.value)),
+                    )
+                    .mark("metadata-force")
+                    .tooltip(field_help("editor.force"))
+                )
                 ui.checkbox(
                     "Write changes to file",
                     value=opts.autosave,
@@ -957,13 +972,37 @@ class ProjectPage:
                 ).mark(f"issue-{issue.level}")
 
             _section("Steps")
-            with ui.row():
+            with ui.row().classes("items-center"):
                 for step in STEP_NAMES:
                     ui.checkbox(
                         step,
                         value=p.step_enabled(step),
                         on_change=lambda e, s=step: self._toggle_step(s, e.value),
                     ).mark(f"step-{step}").tooltip(field_help("gui.step"))
+            with ui.row().classes("items-center gap-1"):
+                ui.label("Run only:").classes("text-caption text-grey-7")
+                for step in STEP_NAMES:
+                    ui.button(
+                        step, on_click=lambda s=step: self._select_steps({s})
+                    ).props("flat dense no-caps").mark(f"step-only-{step}")
+                ui.button(
+                    "all steps", on_click=lambda: self._select_steps(set(STEP_NAMES))
+                ).props("flat dense no-caps").mark("step-all")
+
+            _section("Run options")
+            with ui.row():
+                ui.checkbox(
+                    "packer: skip volumes with missing chapters (--skip-missing)",
+                    value=p.packer.skip_missing,
+                    on_change=lambda e: self._set_skip_missing(bool(e.value)),
+                ).mark("review-packer-skip-missing").tooltip(
+                    field_help("packer.skip_missing")
+                )
+                ui.checkbox(
+                    "editor: overwrite existing metadata (--force)",
+                    value=p.editor.force,
+                    on_change=lambda e: self._set_editor_force(bool(e.value)),
+                ).mark("review-editor-force").tooltip(field_help("editor.force"))
 
             _section("Paths")
             for label, path in self._resolved_paths():
@@ -1004,6 +1043,24 @@ class ProjectPage:
 
     def _toggle_step(self, step: str, value: Any) -> None:
         self.project.steps[step] = bool(value)
+        self._refresh_review()
+
+    def _select_steps(self, steps: set[str]) -> None:
+        """Enable exactly ``steps`` (e.g. one step alone) and disable the others."""
+        for step in STEP_NAMES:
+            self.project.steps[step] = step in steps
+        self._refresh_review()
+
+    def _set_skip_missing(self, value: bool) -> None:
+        # The packer step's checkbox edits the same option: keep it in sync.
+        self.project.packer.skip_missing = value
+        self.packer_skip_missing_box.value = value
+        self._refresh_review()
+
+    def _set_editor_force(self, value: bool) -> None:
+        # The metadata step's checkbox edits the same option: keep it in sync.
+        self.project.editor.force = value
+        self.editor_force_box.value = value
         self._refresh_review()
 
     def _update_buttons(self) -> None:

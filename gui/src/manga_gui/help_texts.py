@@ -31,6 +31,7 @@ PACKER_OPTIONS: dict[str, str] = {
     "extra_regex": "--extra-regex",
     "nb_worker": "--nb-worker",
     "force": "--force",
+    "skip_missing": "--skip-missing",
     "batch": "--batch",
     "batch_file": "--batch-file",
     "volume": "--volume",

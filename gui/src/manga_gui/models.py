@@ -108,6 +108,7 @@ class PackerOptions(_Serializable):
     volume: int | None = None
     chapter_range: str | None = None
     force: bool = False
+    skip_missing: bool = False
 
 
 @dataclass

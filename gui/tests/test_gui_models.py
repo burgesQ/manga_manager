@@ -72,6 +72,7 @@ def test_round_trip_full(tmp_path: Path) -> None:
             nb_worker=4,
             batch_file=tmp_path / "saga.batch",
             force=True,
+            skip_missing=True,
         ),
         convertor=KCCOptions(
             profile="KoF", manga_style=False, rotation=0, cropping=1, force_regen=True

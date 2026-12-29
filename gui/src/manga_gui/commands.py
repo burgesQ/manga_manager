@@ -87,6 +87,8 @@ def _packer_argv(project: Project, *, dry_run: bool) -> list[str]:
             argv += ["--chapter-range", opts.chapter_range]
     if opts.force:
         argv.append("--force")
+    if opts.skip_missing:
+        argv.append("--skip-missing")
     if dry_run:
         argv.append("--dry-run")
     argv += ["--loglevel", PACKER_LOGLEVEL]

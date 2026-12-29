@@ -70,6 +70,7 @@ def test_packer_all_options_dry_run() -> None:
             nb_worker=3,
             batch="v01:1..3-v02:4..6",
             force=True,
+            skip_missing=True,
         )
     )
     assert _by_step(p, dry_run=True)["packer"].argv[3:] == [
@@ -92,6 +93,7 @@ def test_packer_all_options_dry_run() -> None:
         "--batch",
         "v01:1..3-v02:4..6",
         "--force",
+        "--skip-missing",
         "--dry-run",
         "--loglevel",
         "INFO",

@@ -15,7 +15,7 @@ Full workflow: `*.cbz` → **packer** → volume dirs → **convertor** → `*.k
       (`worker.py:139-201`)
 - [ ] **P5** Add `--skip-missing` / `--continue-on-error` flags
       — *partial:* `--skip-missing` done (volumes with missing chapters are skipped with a
-      warning, exit `0`); `--continue-on-error` and GUI checkbox still open
+      warning, exit `0`, GUI checkbox too); `--continue-on-error` still open
 - [x] **P6** Unit tests for filename parsing, `--chapter-range` parsing, `ComicInfo.xml` detection
       (`test_core_regex.py`, `test_utils.py`, `test_error_paths.py`)
 - [ ] **P7** Edge-case tests: extras-without-main, multi-number filenames

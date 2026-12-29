@@ -285,8 +285,10 @@ uv run manga-gui import --library-root ~/Shelf --metadata-dir ./metadatas --save
   3. **Convertor**: KCC settings on top of the `manga` / `comic` preset.
   4. **Metadata**: metadata YAML (series fields, volumes table, chapter titles preview,
      raw YAML editor), chapters YAML, locale, `--force`.
-  5. **Review & Run**: pre-flight checks, a checkbox per step, resolved paths, the
-     equivalent shell commands, then *Dry-run* / *Run* / *Cancel* with live logs.
+  5. **Review & Run**: pre-flight checks, a checkbox per step plus *Run only*
+     shortcuts (packer / convertor / editor / all steps), run options (packer
+     `--skip-missing`, editor `--force`), resolved paths, the equivalent shell
+     commands, then *Dry-run* / *Run* / *Cancel* with live logs.
   6. **Volumes**: packed volume folders with cover and chapter count, generated
      `.kepub.epub` files and their injected metadata (refreshed after every run).
 
